@@ -16,6 +16,7 @@ It runs locally, in a single Docker container, or on Azure Container Apps or Goo
 - [Deploy to the cloud](#deploy-to-the-cloud)
 - [Security notes](#security-notes)
 - [Troubleshooting](#troubleshooting)
+- [Customize the UI](#customize-the-ui)
 - [Development](#development)
 
 ## How it works
@@ -313,6 +314,27 @@ This is a teaching project. Before using it for anything real, bear in mind:
 | `terraform workspace new` says the workspace exists | Run `terraform workspace select azure` (or `gcp`). |
 | `unpigz: corrupted` during `terraform apply` | In the `build` block of `main.tf`, add `builder = "default"` and set `dockerfile = "${path.module}/../../Dockerfile"`. |
 | An organization policy blocks `allUsers` on Google Cloud | This affects some Google Workspace accounts. Ask your admin for an exception, or open the app privately with `gcloud run services proxy cyber-analyzer --region us-central1`. |
+
+## Customize the UI
+
+The interface lives in `frontend/src`. With `npm run dev` running, the browser updates each time you save a file. You only need the backend running to test an analysis.
+
+| To change | Edit |
+| --- | --- |
+| Colors and font | `app/globals.css` |
+| Heading, subtitle and page layout | `app/page.tsx` |
+| Browser tab title | `app/layout.tsx` |
+| Code box | `components/CodeInput.tsx` |
+| Upload and analyze buttons | `components/FileUpload.tsx` |
+| Results table and severity badges | `components/AnalysisResults.tsx` |
+
+For example, to make the upload button blue, change `--primary` in `app/globals.css`:
+
+```css
+--primary: #2563eb;
+```
+
+If you use Docker, rebuild the image to see your changes.
 
 ## Development
 
